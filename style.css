@@ -1,10 +1,3 @@
-#passwordBacking {
-    width: 500px;
-    height: 350px;
-    border: 2px solid black;
-    background-size: cover;
-
-}
 
 #nav-bar {
     background-color: rgb(197, 197, 197);
@@ -46,4 +39,28 @@
 
 #UsernameNlogout{
     display:none;
+}
+
+#imageContainerSignup{
+    width: 600px; height: 300px; background-size: cover; border: 1px solid black;
+    background-image: url('Image1.jpeg');
+}
+
+
+#imageContainerLogin{
+    width: 600px; height: 300px; background-size: cover; border: 1px solid black;
+    background-image: url('Image1.jpeg');
+}
+
+#signupSection{
+    margin-top:30px
+}
+
+#signupSection button{
+    margin:5px;
+    padding:10px
+}
+
+#loginSection{
+    margin-top:30px
 }
