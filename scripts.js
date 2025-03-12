@@ -39,8 +39,16 @@ function checkLogin(event) {
     
     if (username === "Test" && password === "Password") {
         alert("Login successful!");
+        document.getElementById("hiUsername").textContent = "Hi, " + username;
+        document.getElementById("UsernameNlogout").style.display = "flex";
+
         
     } else {
         alert("Incorrect username or password!");
     }
 }
+
+function logout(){
+    document.getElementById("UsernameNlogout").style.display = "none";
+}
+

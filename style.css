@@ -6,24 +6,44 @@
 
 }
 
-#nav-bar{
+#nav-bar {
     background-color: rgb(197, 197, 197);
-}
-#nav-bar li{
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    margin-bottom: 20px;
     
-    padding:20px;
-    
 }
-#nav-bar a{
-    color:black;
-    text-decoration: none;
-}
-#nav-bar li:hover{
-    background-color:rgb(171, 171, 171);
-}
-#nav-bar ul{
+
+#nav-bar ul {
     display: flex;
     flex-direction: row;
     list-style-type: none;
-    padding-left:0px;
+    padding-left: 0px;
+    margin: 0;
+}
+
+#nav-bar li {
+    padding:20px
+}
+
+#nav-bar a {
+    color: black;
+    text-decoration: none;
+    padding:10px;
+    padding: 20px;
+}
+
+#nav-bar li:hover {
+    background-color: rgb(171, 171, 171);
+}
+
+#hiUsername {
+    font-weight: bold;
+    padding:0;
+    margin-right:20px
+}
+
+#UsernameNlogout{
+    display:none;
 }
