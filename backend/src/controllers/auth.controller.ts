@@ -1,25 +1,40 @@
 import { Request, Response } from "express";
-import { registerOrLoginUser } from "../services/auth.service";
 import speakeasy from "speakeasy";
 import qrcode from "qrcode";
 import pool from "../config/db";
 import jwt from "jsonwebtoken";
+import { registerUser, loginUser } from "../services/auth.service";
 
+export async function registerUserController(req: Request, res: Response) {
+  const { username, password, membership_level } = req.body;
 
-export async function authUser(req: Request, res: Response) {
-    const { username, password, membership_level } = req.body;
-  
-    if (!username || !password) {
-      return res.status(400).json({ message: "Username and password are required" });
-    }
-  
-    try {
-      const result = await registerOrLoginUser(username, password, membership_level);
-      return res.status(200).json(result);
-    } catch (error: any) {
-      return res.status(401).json({ message: error.message });
-    }
+  if (!username || !password) {
+    return res.status(400).json({ message: "Username and password are required" });
   }
+
+  try {
+    const result = await registerUser(username, password, membership_level);
+    return res.status(201).json(result);
+  } catch (error: any) {
+    return res.status(400).json({ message: error.message });
+  }
+}
+
+export async function loginUserController(req: Request, res: Response) {
+  const { username, password } = req.body;
+
+  if (!username || !password) {
+    return res.status(400).json({ message: "Username and password are required" });
+  }
+
+  try {
+    const result = await loginUser(username, password);
+    return res.status(200).json(result);
+  } catch (error: any) {
+    return res.status(401).json({ message: error.message });
+  }
+}
+
   
   export async function setupTOTP(req: Request, res: Response) {
     if (!req.user) {

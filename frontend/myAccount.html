@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title> Mongrels Hybrids </title>
+    <meta charset="utf-8">
+    <link rel="icon" type="image/x-icon" href="../imgs/foodie.ico">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script src="main.js" defer></script>
+</head>
+<body>
+    <header>
+        <a href="dashboard.html"><img id="logo" src="logo.png" alt="Logo"></a>
+        <h1>Mongrels Hybrids</h1>
+        <div class="dropdown">
+            <button id="login_link" href="#"> Logout <i class="fa fa-caret-down"></i></button>
+            <div class="dropdown-content">
+                <a id="logout-btn" href="index.html">Log out</a>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="dashboard.html">Home</a></li>
+            <li><a href="posts.html">Make a Post</a></li>
+            <li><a href="myAccount.html"> My Account</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="myAccount">
+            <h2>My Account</h2>
+            <h1 id="NAME">Loading...</h1>
+
+            <div class="membership-status">
+                <p id="goldMembership" style="display: none;">Gold membership</p>
+                <p id="silverMembership" style="display: none;">Silver membership</p>
+                <p id="bronzeMembership" style="display: none;">Bronze membership</p>
+            </div>
+
+            <!-- Upgrade button will be injected here -->
+        </section>
+    </main>
+</body>
+</html>

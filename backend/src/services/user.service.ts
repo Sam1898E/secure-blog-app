@@ -22,7 +22,7 @@ export async function upgradeMembership(
       throw new Error("Cannot downgrade or reselect current level");
     }
   
-    // Mock payment check (in real app: verify `paymentToken` with Stripe)
+    // Mock payment check 
     if (!paymentToken || paymentToken.length !== 16) {
         throw new Error("Payment failed: card number must be 16 digits");
       }
