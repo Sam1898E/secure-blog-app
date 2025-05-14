@@ -2,64 +2,56 @@
 
 This is a secure blog web application developed for the **DSS-PGT-002** module. It allows users to register, log in, create image-based posts, upgrade their membership, and enjoy a variety of security features such as Two-Factor Authentication (2FA), CSRF protection (WIP), input validation, and more.
 
----
+## Security Features
 
-## 🔐 Security Features
+| Feature | Status |
+|---------|--------|
+| **Account Enumeration Prevention** | Implemented |
+| **Session Hijacking Prevention** | Implemented |
+| **SQL Injection Mitigation** | Implemented |
+| **Cross-Site Scripting (XSS) Protection** | Implemented |
+| **Cross-Site Request Forgery (CSRF) Protection** | Implemented |
+| **Rate Limiting on Auth Routes** | Implemented |
+| **Password Validation (Frontend + Backend)** | Implemented |
+| **Two-Factor Authentication (TOTP via QR Code)** | Implemented |
+| **Role-Based Access Control (Admin/User)** | Implemented |
 
-- ✅ **Account Enumeration Prevention**
-- ✅ **Session Hijacking Prevention**
-- ✅ **SQL Injection Mitigation**
-- ✅ **Cross-Site Scripting (XSS) Protection**
-- ⚠️ **Cross-Site Request Forgery (CSRF) Protection** – _Partially Implemented_
-- ✅ **Rate Limiting on Auth Routes**
-- ✅ **Password Validation (Frontend + Backend)**
-- ✅ **Two-Factor Authentication (TOTP via QR Code)**
-- ✅ **Role-Based Access Control (Admin/User)**
+## Tech Stack
 
----
+| Category | Technologies |
+|----------|-------------|
+| **Frontend** | HTML, CSS, JavaScript (No Frameworks) |
+| **Backend** | Node.js, Express, TypeScript |
+| **Database** | PostgreSQL |
+| **Authentication** | JWT + bcrypt |
+| **2FA** | Speakeasy + QRcode |
+| **File Uploads** | Multer |
+  **Rate Limiter** | rateLimit|
 
-## 🧰 Tech Stack
 
-- **Frontend**: HTML, CSS, JavaScript (No Frameworks)
-- **Backend**: Node.js, Express, TypeScript
-- **Database**: PostgreSQL
-- **Authentication**: JWT + bcrypt
-- **2FA**: `speakeasy` + `qrcode`
-- **File Uploads**: `multer`
-
----
-
-## 🚀 Getting Started
+## Getting Started
 
 ### 1. Clone the Repository
-
-```bash
+```
 git clone https://github.com/your-repo/mongrels-hybrids.git
 cd mongrels-hybrids/backend
 ```
 
 ### 2. Install Dependencies
-
-```bash
+```
 npm install
 ```
 
 ### 3. Set Up Environment Variables
-
 Create a `.env` file in the `backend` directory:
-
 ```
 PORT=5342
 DATABASE_URL=postgres://youruser:yourpassword@localhost:5432/yourdbname
 JWT_SECRET=your_jwt_secret
 ```
 
----
-
 ### 4. Set Up the Database
-
 Use the following schema to create the required tables:
-
 ```sql
 CREATE TABLE users (
   id SERIAL PRIMARY KEY,
@@ -81,39 +73,32 @@ CREATE TABLE posts (
 );
 ```
 
----
-
 ### 5. Run the Backend Server
-
-```bash
+```
 npm run dev
 ```
 
-The backend will be available at:  
-**http://localhost:5342**
+The backend will be available at: **http://localhost:5342**
 
----
-
-## 🖥 Frontend Setup
+## Frontend Setup
 
 The frontend is located in the `frontend` directory. It includes:
 
-- `dashboard.html` – Home page with global post search
-- `index.html` – Login & registration
-- `posts.html` – Create/edit/delete user posts
-- `myAccount.html` – View/upgrade membership
-- `2fa.html` – Handle two-factor authentication setup & verification
+| Page | Purpose |
+|------|---------|
+| `dashboard.html` | Home page with global post search |
+| `index.html` | Login & registration |
+| `posts.html` | Create/edit/delete user posts |
+| `myAccount.html` | View/upgrade membership |
+| `2fa.html` | Handle two-factor authentication setup & verification |
 
 ### To Run the Frontend
-
-- Open `index.html` with **Live Server** 
-- All API calls point to:  
-  **http://localhost:5342/api/**
+* Open `index.html` with **Live Server**
+* All API calls point to: **http://localhost:5342/api/**
 
 **Important:** Running with Live Server helps bypass CORS issues during development.
 
----
-## ✅ Key Functionalities
+## Key Functionalities
 
 - User registration/login with password validation
 - Upgrade to Silver/Gold with mock card validation
@@ -123,11 +108,3 @@ The frontend is located in the `frontend` directory. It includes:
 - Secure image uploads with content-type filtering
 - Rate limiting on authentication routes
 - Searchable global post feed
-
----
-
-## 📌 Notes
-
-- CSRF protection is partially implemented and may require further integration with cookies and frontend headers.
-
-

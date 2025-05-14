@@ -53,9 +53,9 @@ app.use(cors({origin: "*",
     allowedHeaders: ["Content-Type", "Authorization"]
 }));
 app.use(express.json());
-app.use("/api", authRoutes); //means routes will be under /api/*
+app.use("/api", authRoutes); //routes will be under /api/
 app.use("/auth", authRoutes); 
-app.use("/api", postsRoutes); //means routes will be under /posts/*
+app.use("/api", postsRoutes); 
 app.use("/api", userRoutes);
 app.use("/api/admin", adminRoutes);
 app.use(

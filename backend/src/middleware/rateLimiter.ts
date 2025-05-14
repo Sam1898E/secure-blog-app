@@ -1,17 +1,17 @@
 import rateLimit from "express-rate-limit";
 
-// General API rate limit (e.g., 100 requests per 15 minutes)
+//API rate limit
 export const apiLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 100, // Limit each IP to 100 requests per windowMs
+  windowMs: 15 * 60 * 1000, //15 minutes!!!
+  max: 100, 
   standardHeaders: true,
   legacyHeaders: false,
-  message: { message: "Too many requests, please try again later." }
+  message: { message: "Too many requests, please try again later" }
 });
 
 // Stricter limit for login or register
 export const authLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 5, // Only 5 attempts allowed
-  message: { message: "Too many login attempts. Please wait and try again." }
+  windowMs: 1 * 60 * 1000,  //1Minute!!!
+  max: 5, 
+  message: { message: "Too many login attempts. Please wait and try again" }
 });

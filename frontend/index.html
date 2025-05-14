@@ -1,38 +1,67 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Secure Blog - Login / Register</title>
+  <title>Mongrels Hybrids - Login or Register</title>
   <link rel="stylesheet" href="style.css" />
+  <script src="main.js" defer></script>
 </head>
 <body>
-  <h1>Login or Register</h1>
+  <header>
+    <a href="index.html"><img id="logo" src="mongrel logo.jpg" alt="Logo" /></a>
+    <h1>Welcome to Mongrels Hybrids!</h1>
+  </header>
 
-  <label>
-    <input type="radio" name="mode" value="login" checked />
-    Login
-  </label>
-  <label>
-    <input type="radio" name="mode" value="register" />
-    Register
-  </label>
+  <main>
+    <p>Please enter your username and password to continue.</p>
 
-  <form id="auth-form">
-    <input type="text" id="username" placeholder="Username" required /><br />
-    <input type="password" id="password" placeholder="Password" required /><br />
-
-    <div id="membership-container" style="display: none;">
-      <label for="membership">Membership Level:</label>
-      <select id="membership">
-        <option value="bronze">Bronze</option>
-        <option value="silver">Silver</option>
-        <option value="gold">Gold</option>
-      </select><br />
+  
+    <div class="auth-toggle">
+      <label>
+        <input type="radio" name="mode" value="login" checked />
+        Login
+      </label>
+      <label>
+        <input type="radio" name="mode" value="register" />
+        Register
+      </label>
     </div>
 
-    <button type="submit">Submit</button>
-  </form>
+    
+    <form id="auth-form">
+      <label for="username">Username:</label>
+      <input type="text"
+             id="username"
+             name="username"
+             required
+             minlength="3"
+             maxlength="30"
+             autocomplete="username"
+             placeholder="Please enter your username..." />
 
-  <script src="main.js" defer></script>
+      <label for="password">Password:</label>
+      <input type="password"
+             id="password"
+             name="password"
+             required
+             minlength="8"
+             maxlength="100"
+             autocomplete="current-password"
+             placeholder="Please enter your password..." />
+
+      
+      <!-- div id="membership-container" style="display: none;">
+        <label for="membership">Membership Level:</label>
+        <select id="membership">
+          <option value="bronze">Bronze</option>
+          <option value="silver">Silver</option>
+          <option value="gold">Gold</option>
+        </select>
+      </div-->
+
+      <button type="submit" id="login-btn">Submit</button>
+    </form>
+  </main>
 </body>
 </html>

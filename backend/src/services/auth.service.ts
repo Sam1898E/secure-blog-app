@@ -6,6 +6,9 @@ import dotenv from "dotenv";
 dotenv.config();
 
 const SALT_ROUNDS = 10;
+//
+export const DUMMY_PASSWORD_HASH = "$2b$10$TzQ6T7VK7t9i5aM2MeARquJvOdwT2zF.RQX2ziHO93V3PYzLfhAYi"; //fake hash "FakePass123!"
+
 
 const JWT_SECRET = process.env.JWT_SECRET as string;
 
@@ -71,10 +74,14 @@ export async function loginUser(username: string, password: string) {
     const result = await client.query("SELECT * FROM users WHERE username = $1", [username]);
     const user = result.rows[0];
 
-    if (!user) throw new Error("Invalid username or password");
+    //Always perform bcrypt comparison, even if user is not found - Account ENUM-----
+    const storedHash = user?.password || DUMMY_PASSWORD_HASH;
+    const match = await bcrypt.compare(password, storedHash);
 
-    const match = await bcrypt.compare(password, user.password);
-    if (!match) throw new Error("Invalid username or password");
+
+    if (!user || !match) {
+      throw new Error("Invalid username or password");
+    }
 
     const requires2FA = ["silver", "gold"].includes(user.membership_level);
 
@@ -111,3 +118,4 @@ export async function loginUser(username: string, password: string) {
     client.release();
   }
 }
+

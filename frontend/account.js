@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.getElementById("silverMembership").style.display = level === "silver" ? "block" : "none";
   document.getElementById("bronzeMembership").style.display = level === "bronze" ? "block" : "none";
 
-  // Inject upgrade buttons
+  //Put in upgrade buttons
   const section = document.getElementById("myAccount");
 
   if (level === "bronze" || level === "silver") {

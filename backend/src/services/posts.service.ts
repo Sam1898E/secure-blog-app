@@ -36,7 +36,7 @@ export async function getAllPosts() {
   }
 
   export async function deletePostById(postId: number, userId: number) {
-    // First, check if the post exists and belongs to the user
+    //Check if the post exists
     const check = await pool.query(
       `SELECT id FROM posts WHERE id = $1 AND user_id = $2`,
       [postId, userId]
@@ -46,7 +46,7 @@ export async function getAllPosts() {
       throw new Error("Post not found or unauthorized");
     }
   
-    // If it exists, delete it
+    //If exists, delete it
     await pool.query(`DELETE FROM posts WHERE id = $1`, [postId]);
   }
   
@@ -55,7 +55,7 @@ export async function getAllPosts() {
     userId: number,
     updates: { title?: string; content?: string; image_url?: string }
   ) {
-    // Check ownership
+    
     const check = await pool.query(
       `SELECT id FROM posts WHERE id = $1 AND user_id = $2`,
       [postId, userId]
@@ -65,7 +65,7 @@ export async function getAllPosts() {
       throw new Error("Post not found or unauthorized");
     }
   
-    // Dynamically build SET clause ()
+    
     const fields = [];
     const values = [];
     let index = 1;
@@ -79,7 +79,7 @@ export async function getAllPosts() {
   
     if (fields.length === 0) return;
   
-    values.push(postId); // final param for WHERE clause
+    values.push(postId); 
   
     const query = `UPDATE posts SET ${fields.join(", ")} WHERE id = $${index} RETURNING *`;
   

@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import pool from "../config/db";
 import { upgradeMembership } from "../services/user.service";
+import jwt from "jsonwebtoken";
 
 export async function getCurrentUser(req: Request, res: Response) {
   if (!req.user) {
@@ -37,7 +38,7 @@ export async function handleUpgradeMembership(req: Request, res: Response) {
     return res.status(400).json({ message: "Invalid membership level" });
   }
 
-  // Simple mock validation
+  //Mock stuff
   if (!/^\d{16}$/.test(card_number)) {
     return res.status(400).json({ message: "Card number must be exactly 16 digits" });
   }
@@ -48,9 +49,10 @@ export async function handleUpgradeMembership(req: Request, res: Response) {
   
 
   try {
-    const user = await upgradeMembership(req.user.userId, level, card_number); // pass card number as token
+    const user = await upgradeMembership(req.user.userId, level, card_number); //card number as token
     return res.status(200).json({ message: "Membership upgraded", user });
   } catch (error: any) {
     return res.status(400).json({ message: error.message });
   }
 }
+

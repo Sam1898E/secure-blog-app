@@ -1,5 +1,4 @@
-// Handle login and registration
-// Toggle membership field visibility
+
 document.querySelectorAll('input[name="mode"]').forEach((radio) => {
   radio.addEventListener("change", (e) => {
     const membershipContainer = document.getElementById("membership-container");
@@ -28,12 +27,12 @@ if (!usernameValid) {
 }
 
 
-  // Validate password strength
+  //Password strength
 const passwordStrengthValid = password.length >= 8 &&
                               /[A-Z]/.test(password) &&
                               /[a-z]/.test(password) &&
                               /[0-9]/.test(password) &&
-                              /[\W_]/.test(password); // special characters
+                              /[\W_]/.test(password); 
 
 if (!passwordStrengthValid) {
   alert("Password must be at least 8 characters long and include:\n- an uppercase letter\n- a lowercase letter\n- a number\n- a special character");
@@ -65,7 +64,7 @@ if (!passwordStrengthValid) {
   }
 });
 
-  // Handle 2FA code submission
+  //2FA code submission
   document.getElementById("totp-form")?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const code = document.getElementById("code").value;
@@ -93,7 +92,7 @@ if (!passwordStrengthValid) {
     }
   });
   
-  // Load QR code for TOTP
+  //Load QR code for TOTP
   async function loadQRCode() {
     const token = sessionStorage.getItem("tempToken");
     if (!token) return;
@@ -120,7 +119,7 @@ if (!passwordStrengthValid) {
   }
   loadQRCode();
   
-  // Load user profile on dashboard
+  //Load user profile on dashboard
   async function loadProfile() {
     if (!window.location.href.includes("dashboard")) return;
   
@@ -148,7 +147,7 @@ if (!passwordStrengthValid) {
   }
   loadProfile();
   
-  // Logout
+  //Logout
   document.getElementById("logout-btn")?.addEventListener("click", () => {
     sessionStorage.removeItem("token");
     sessionStorage.removeItem("tempToken");
@@ -191,7 +190,7 @@ if (!passwordStrengthValid) {
     
 
   
-// Load posts for the logged-in user
+// Load posts for the logged in user
 async function loadUserPosts() {
   const token = sessionStorage.getItem("token");
   if (!token || !window.location.href.includes("posts.html")) return;
@@ -224,7 +223,7 @@ async function loadUserPosts() {
     const deleteBtn = div.querySelector(".delete-btn");
     const editBtn = div.querySelector(".edit-btn");
 
-    // Delete handler
+    //Delete handler
     deleteBtn.addEventListener("click", async () => {
       if (!confirm("Are you sure you want to delete this post?")) return;
 
@@ -245,7 +244,7 @@ async function loadUserPosts() {
       }
     });
 
-    // Edit handler
+    //Edit
     editBtn.addEventListener("click", async () => {
       const newTitle = prompt("Edit title:", post.title);
       const newContent = prompt("Edit content:", post.content || "");
@@ -285,28 +284,57 @@ loadUserPosts();
 
 
 async function loadPublicPosts() {
-  const res = await fetch("http://localhost:5342/api/posts");
-  const posts = await res.json();
-  const container = document.getElementById("postsList");
+  try {
+    const res = await fetch("http://localhost:5342/api/posts");
+    const posts = await res.json();
+    const container = document.getElementById("postContainer");
 
-  posts.forEach(post => {
-    const imagePath = post.image_url?.startsWith("/uploads/")
-      ? post.image_url
-      : `/uploads/${post.image_url}`;
+    posts.forEach(post => {
+      const imagePath = post.image_url?.startsWith("/uploads/")
+        ? post.image_url
+        : `/uploads/${post.image_url}`;
 
-    const postElement = document.createElement("div");
-    postElement.classList.add("post");
+      const card = document.createElement("div");
+      card.classList.add("animal-card");
 
-    postElement.innerHTML = `
-      <h3>${post.title}</h3>
-      <p>${post.content || ""}</p>
-       ${post.image_url ? `<img  crossorigin="anonymous" src="http://localhost:5342${imagePath}" width="200" alt="Post image" onerror="console.error('Image failed:', this.src)" />` : ""}
-  <hr />
-`;
+      card.innerHTML = `
+        <button class="close-button">✖</button>
+        ${post.image_url ? `<img crossorigin="anonymous" src="http://localhost:5342${imagePath}" alt="${post.title}" />` : ""}
+        <h3>${post.title}</h3>
+        <p>${post.content || ""}</p>
+        <div class="like-button">
+          <span class="tick">👍</span>
+          <span class="like-count">0</span>
+        </div>
+      `;
 
-    container.appendChild(postElement);
-  });
+      container.appendChild(card);
+    });
+  } catch (err) {
+    console.error("Failed to load posts:", err);
+  }
 }
+
+//Protect dashboard page from unauthenticated access
+document.addEventListener("DOMContentLoaded", () => {
+  const protectedPages = ["dashboard.html", "posts.html", "myAccount.html", "admin.html"];
+  const currentPage = window.location.pathname.split("/").pop();
+  const appContainer = document.getElementById("app");
+
+  if (protectedPages.includes(currentPage)) {
+    const token = sessionStorage.getItem("token");
+
+    if (!token) {
+      alert("You must be logged in to access this page.");
+      return window.location.href = "index.html";
+    }
+  }
+
+  //Only show content after token is verified
+  if (appContainer) {
+    appContainer.style.display = "block";
+  }
+});
 
 window.addEventListener("DOMContentLoaded", loadPublicPosts);
 
@@ -314,39 +342,50 @@ document.getElementById("search")?.addEventListener("keypress", async (e) => {
   if (e.key !== "Enter") return;
 
   const query = e.target.value.trim();
-
-  // Basic client-side sanitization
   const safeQuery = query.replace(/[^\w\s-]/gi, "");
 
-  const res = await fetch(`http://localhost:5342/api/posts/search?query=${encodeURIComponent(safeQuery)}`);
-  const posts = await res.json();
-  const container = document.getElementById("postsList");
+  try {
+    const res = await fetch(`http://localhost:5342/api/posts/search?query=${encodeURIComponent(safeQuery)}`);
+    const posts = await res.json();
 
-  // Clear previous posts (except header and input)
-  container.innerHTML = `
-    <h2>Latest Foodie Posts</h2>
-    <p>See the latest posts from your fellow Foodies!</p>
-    <i class="fa fa-search" aria-hidden="true"></i>
-    <input class="search_bar" id="search" name="search" type="text" placeholder="Search posts..." value="${query}">
-  `;
+    const container = document.getElementById("postContainer");
+    container.innerHTML = ""; 
 
-  posts.forEach(post => {
-    const imagePath = post.image_url?.startsWith("/uploads/")
-      ? post.image_url
-      : `/uploads/${post.image_url}`;
+    if (posts.length === 0) {
+      container.innerHTML = `<p style="padding: 1rem;">No posts found matching "${query}".</p>`;
+      return;
+    }
 
-    const postElement = document.createElement("div");
-    postElement.classList.add("post");
+    posts.forEach(post => {
+      const imagePath = post.image_url?.startsWith("/uploads/")
+        ? post.image_url
+        : `/uploads/${post.image_url}`;
 
-    postElement.innerHTML = `
-      <h3>${post.title}</h3>
-      <p>${post.content || ""}</p>
-      ${post.image_url ? `<img crossorigin="anonymous" src="http://localhost:5342${imagePath}" width="300" alt="Post image" />` : ""}
-      <hr />
-    `;
+      const card = document.createElement("div");
+      card.classList.add("animal-card");
 
-    container.appendChild(postElement);
-  });
+      card.innerHTML = `
+        <button class="close-button">✖</button>
+        ${post.image_url ? `<img crossorigin="anonymous" src="http://localhost:5342${imagePath}" alt="${post.title}" />` : ""}
+        <h3>${post.title}</h3>
+        <p>${post.content || ""}</p>
+        <div class="like-button">
+          <span class="tick">👍</span>
+          <span class="like-count">0</span>
+        </div>
+      `;
+
+      card.querySelector(".close-button").addEventListener("click", () => card.remove());
+      card.querySelector(".like-button").addEventListener("click", () => {
+        const countElem = card.querySelector(".like-count");
+        countElem.textContent = parseInt(countElem.textContent, 10) + 1;
+      });
+
+      container.appendChild(card);
+    });
+  } catch (err) {
+    console.error("Search error:", err);
+  }
 });
 
 document.addEventListener("DOMContentLoaded", async () => {
@@ -359,16 +398,16 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   const data = await res.json();
 
-  // Show user name
+  //Show user name
   document.querySelector("h1#NAME").textContent = data.username || "User";
 
-  // Show membership
+  //Show membership
   const level = data.membership_level;
   document.getElementById("goldMembership").style.display = level === "gold" ? "block" : "none";
   document.getElementById("silverMembership").style.display = level === "silver" ? "block" : "none";
   document.getElementById("bronzeMembership").style.display = level === "bronze" ? "block" : "none";
 
-  // Inject upgrade buttons
+  //upgrade buttons
   const section = document.getElementById("myAccount");
 
   if (level === "bronze" || level === "silver") {
@@ -428,7 +467,7 @@ async function loadAdminPanel() {
     return location.href = "dashboard.html";
   }
 
-  // Load all users
+  //Load all users
   const usersRes = await fetch("http://localhost:5342/api/admin/users", {
     headers: { Authorization: `Bearer ${token}` }
   });
@@ -450,24 +489,47 @@ async function loadAdminPanel() {
           <option value="user" ${user.role === "user" ? "selected" : ""}>User</option>
           <option value="admin" ${user.role === "admin" ? "selected" : ""}>Admin</option>
         </select>
+        <button class="delete-user" data-id="${user.id}">Delete</button>
       </td>
     `;
     table.appendChild(row);
   });
 
-  // Handle role change
+  document.querySelectorAll(".delete-user").forEach(button => {
+  button.addEventListener("click", async () => {
+    const id = button.getAttribute("data-id");
+    if (!confirm("Are you sure you want to delete this user?")) return;
+
+    const res = await fetch(`http://localhost:5342/api/admin/users/${id}`, {
+      method: "DELETE",
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    });
+
+    if (res.ok) {
+      alert("User deleted.");
+      loadAdminPanel(); 
+    } else {
+      const data = await res.json();
+      alert(data.message || "Failed to delete user");
+    }
+  });
+});
+
+
+  // role change
   document.querySelectorAll("select[data-id]").forEach(select => {
     select.addEventListener("change", async (e) => {
       const id = e.target.getAttribute("data-id");
       const newRole = e.target.value;
-      const csrfToken = await getCSRFToken();
+      
 
       const res = await fetch(`http://localhost:5342/api/admin/users/${id}/role`, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-          "X-CSRF-Token": csrfToken
+          Authorization: `Bearer ${token}`   
         },
         body: JSON.stringify({ role: newRole })
       });
@@ -481,7 +543,7 @@ async function loadAdminPanel() {
     });
   });
 
-  // Load all posts
+  //Load all posts
   const postsRes = await fetch("http://localhost:5342/api/admin/posts", {
     headers: { Authorization: `Bearer ${token}` }
   });
@@ -502,25 +564,25 @@ async function loadAdminPanel() {
     postContainer.appendChild(div);
   });
 
-  // Delete post handler
+  //Delete post handler
   document.querySelectorAll(".delete-post").forEach(button => {
     button.addEventListener("click", async () => {
       const postId = button.getAttribute("data-post-id");
       if (!confirm("Delete this post?")) return;
 
-      const csrfToken = await getCSRFToken();
+      
 
       const res = await fetch(`http://localhost:5342/api/admin/posts/${postId}`, {
         method: "DELETE",
         headers: {
-          Authorization: `Bearer ${token}`,
-          "X-CSRF-Token": csrfToken
+          Authorization: `Bearer ${token}`
+          
         }
       });
 
       if (res.ok) {
         alert("Post deleted.");
-        loadAdminPanel(); // Reload
+        loadAdminPanel(); 
       } else {
         const data = await res.json();
         alert(data.message || "Failed to delete post");

@@ -49,7 +49,7 @@ export async function loginUserController(req: Request, res: Response) {
         return res.status(403).json({ message: "2FA not required for this user" });
       }
   
-      // Generate secret
+      //Generate secret
       const secret = speakeasy.generateSecret({
         name: `SecureBlog (${req.user.userId})`,
         length: 20
@@ -57,13 +57,13 @@ export async function loginUserController(req: Request, res: Response) {
   
       console.log("otpauth URL:", secret.otpauth_url);
   
-      // Save base32 secret in DB
+      //Save base32 secret in DB
       await pool.query("UPDATE users SET totp_secret = $1 WHERE id = $2", [
         secret.base32,
         req.user.userId
       ]);
   
-      // Generate QR code
+      //Generate QR code
       const qrCode = await qrcode.toDataURL(secret.otpauth_url!);
   
       res.json({ qrCode });
@@ -90,7 +90,7 @@ export async function loginUserController(req: Request, res: Response) {
       secret: user.totp_secret,
       encoding: "base32",
       token: code,
-      window: 1 // allow 30s leeway
+      window: 1 //allow 30s leeway
     });
   
     if (!verified) {

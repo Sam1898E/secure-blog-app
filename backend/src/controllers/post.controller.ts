@@ -77,10 +77,10 @@ export async function handleUpdatePost(req: Request, res: Response) {
   }
 }
 
-//  Image Upload 
+//-------Image Upload 
 const upload = multer({
   dest: "uploads/",
-  limits: { fileSize: 2 * 1024 * 1024 }, // 2MB max
+  limits: { fileSize: 2 * 1024 * 1024 }, //2MB max
   fileFilter: (req, file, cb) => {
     const allowed = ["image/jpeg", "image/png", "image/gif"];
     if (!allowed.includes(file.mimetype)) {
@@ -90,29 +90,51 @@ const upload = multer({
   }
 });
 
-// 👇 combine multer + controller
+//combine multer + controller
 export const handleCreatePostWithUpload = [
   upload.single("image"),
-async (req: Request, res: Response) => {
-  const { title, content } = req.body;
+  async (req: Request, res: Response) => {
+    const { title, content } = req.body;
 
-  if (!req.user) return res.status(401).json({ message: "Unauthorized" });
-  if (!title) return res.status(400).json({ message: "Title is required" });
+    if (!req.user) return res.status(401).json({ message: "Unauthorized" });
+    if (!title) return res.status(400).json({ message: "Title is required" });
 
-  let image_url = "";
+    //Get membership level from db
+    const result = await pool.query("SELECT membership_level FROM users WHERE id = $1", [req.user.userId]);
+    const level = result.rows[0]?.membership_level;
 
-  if (req.file) {
-    const ext = path.extname(req.file.originalname);
-    const newPath = `${req.file.path}${ext}`;
-    fs.renameSync(req.file.path, newPath);
-   image_url = `${req.file.filename}${ext}`;
+    if (!level) {
+      return res.status(403).json({ message: "Membership level not found" });
+    }
 
+    //Bronze: not allowed to post
+    if (level === "bronze") {
+      return res.status(403).json({ message: "Bronze users cannot create posts" });
+    }
+
+    //Silver: can post but no images
+    if (level === "silver" && req.file) {
+      return res.status(403).json({ message: "Silver users cannot upload images" });
+    }
+
+    //Gold: allowed to post and upload images
+    let image_url = "";
+    if (req.file) {
+      const ext = path.extname(req.file.originalname);
+      const newPath = `${req.file.path}${ext}`;
+      fs.renameSync(req.file.path, newPath);
+      image_url = `${req.file.filename}${ext}`;
+    }
+
+    try {
+      const post = await createPost(req.user.userId, title, content ?? "", image_url);
+      return res.status(201).json({ message: "Post created", post });
+    } catch (error: any) {
+      return res.status(500).json({ message: "Error creating post", error: error.message });
+    }
   }
-
-  const post = await createPost(req.user.userId, title, content ?? "", image_url);
-  return res.status(201).json({ message: "Post created", post });
-}
 ];
+
 
 export async function handleSearchPosts(req: Request, res: Response) {
   const query = req.query.query?.toString().trim() || "";
@@ -120,7 +142,7 @@ export async function handleSearchPosts(req: Request, res: Response) {
   if (!query) return res.status(400).json({ message: "Search query is required" });
 
   try {
-    // Prevent SQL injection via parameterized query
+    //Prevent SQL stuff- parameterized query
     const result = await pool.query(
       `SELECT * FROM posts WHERE title ILIKE $1 OR content ILIKE $1`,
       [`%${query}%`]
