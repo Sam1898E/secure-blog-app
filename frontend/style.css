@@ -204,6 +204,7 @@ body {
 
 .close-button {
     position: absolute;
+    display:none;
     top: 8px;
     right: 8px;
     background: #ffdddd;
