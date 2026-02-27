@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mongrels Hybrids</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+   
+    <script src="main.js" defer></script>
+</head>
+<body>
+  
+    <header>
+        
+        <h1>Mongrels Hybrids</h1>
+        <div class="dropdown">
+            <button id="login_link" href="#">Welcome <i class="fa fa-caret-down"></i></button>
+            <div class="dropdown-content">
+                <a id="myaccount_btn" href="myAccount.html"> My Account</a>
+                <a id="logout-btn" href="index.html">Log out</a>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li class="active"><a href="dashboard.html">Home</a></li>
+            <li><a href="posts.html">Make Post</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="postsList">
+            <h2>Latest Posts</h2>
+            <p>See the latest posts of your favourite hybrids!</p>
+
+            <i class="fa fa-search" aria-hidden="true"></i>
+            <input class="search_bar" id="search" name="search" type="text" placeholder="Search posts...">
+
+            <section class="grid-container" id="postContainer">
+                
+            </section>
+        </section>
+    </main>
+</body>
+</html>

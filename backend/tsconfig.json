@@ -1,0 +1,15 @@
+{
+    "compilerOptions": {
+      "target": "ES6",
+      "module": "CommonJS",
+      "outDir": "./dist",
+      "rootDir": "./src",
+      "strict": true,
+      "esModuleInterop": true,
+      "resolveJsonModule": true,
+      "types":["jest", "mocha"]
+    },
+    "include": ["src", "tests", "__tests__"],
+    "exclude": ["node_modules", "dist"]
+  }
+  

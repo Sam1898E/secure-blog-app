@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Enter 2FA Code</title>
+</head>
+<body>
+  <h1>Two-Factor Authentication</h1>
+
+  <form id="totp-form">
+    <input type="text" id="code" placeholder="Enter 6-digit code" required maxlength="6" />
+    <button type="submit">Verify</button>
+  </form>
+  <div id="qr-container"></div>
+
+  <script src="main.js"></script>
+</body>
+</html>
+
+

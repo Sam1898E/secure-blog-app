@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mongrels Hybrids</title>
+  <meta charset="utf-8">
+  <link rel="icon" type="image/x-icon" href="../imgs/foodie.ico">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <header>
+    <a href="dashboard.html"><img id="logo" src="../imgs/logo.png"></a>
+    <h1>Mongrels Hybrids</h1>
+    <div class="dropdown">
+      <button id="login_link" href="#">Welcome <i class="fa fa-caret-down"></i></button>
+      <div class="dropdown-content">
+        <a id="myaccount_btn" href="myAccount.html">My Account</a>
+        <a id="logout-btn" href="index.html">Log out</a>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="dashboard.html">Home</a></li>
+      <li class="active"><a href="posts.html">Make Post</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section>
+      <h2>Share your thoughts</h2>
+      <p>Post your hybrid:</p>
+
+      
+      <form id="create-post-form" enctype="multipart/form-data">
+        <fieldset>
+          <legend>Create your post</legend>
+
+          <label for="title">Post Title:</label>
+          <input id="title"
+                 name="title"
+                 type="text"
+                 placeholder="Title"
+                 required
+                 minlength="3"
+                 maxlength="100"
+                 autocomplete="on" />
+
+          <label for="content">Post Content:</label>
+          <textarea id="content"
+                    name="content"
+                    placeholder="Write your thoughts here.."
+                    required
+                    minlength="10"
+                    maxlength="1000"></textarea>
+
+          <label for="image-file">Attach a file:</label>
+          <input id="image-file"
+                 name="image"
+                 type="file"
+                 accept=".jpg,.jpeg,.png" />
+
+          <input id="postId" name="postId" type="hidden" />
+
+          <button type="submit" id="post_button">Post</button>
+        </fieldset>
+      </form>
+    </section>
+
+    <section id="myPosts">
+      <h2>Your Posts</h2>
+      <p>See all the posts you've made so far.</p>
+
+      <i class="fa fa-search" aria-hidden="true"></i>
+      <input class="search_bar" id="search" name="search" type="text" placeholder="Search your posts...">
+
+      <div id="user-posts"></div>
+    </section>
+  </main>
+</body>
+</html>
